@@ -1,0 +1,246 @@
+// Category tiles, category pages and the product page
+
+// category tiles: "Shop by room" on the home page and sub categories on a category page
+.pcl-categories-container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    letter-spacing: normal;
+}
+
+.pcl-category-each-container {
+    width: auto;
+    min-width: 0;
+}
+
+.pcl-category-each {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    height: 100%;
+    min-height: 200px;
+    box-sizing: border-box;
+    padding: 24px;
+    border: 0;
+    border-radius: 10px;
+    background: $hb-mist;
+    color: $hb-ink;
+    text-align: left;
+    text-decoration: none;
+
+    h3 {
+        margin: 0;
+        font-size: 22px;
+        color: inherit;
+    }
+
+    &:hover h3 { text-decoration: underline; }
+}
+
+.pcl-category-each-image {
+    width: 120px;
+    height: 90px;
+    object-fit: contain;
+    object-position: left center;
+}
+
+// the tiles take turns through the palette
+.pcl-category-each-container:nth-child(4n + 1) .pcl-category-each { background: $hb-green; color: #fff; }
+.pcl-category-each-container:nth-child(4n + 2) .pcl-category-each { background: $hb-mustard; }
+.pcl-category-each-container:nth-child(4n + 4) .pcl-category-each { background: $hb-ink; color: #fff; }
+
+@media (max-width: 900px) {
+    .pcl-categories-container { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+    .pcl-categories-container { gap: 12px; }
+
+    .pcl-category-each {
+        min-height: 140px;
+        padding: 16px;
+
+        h3 { font-size: 18px; }
+    }
+}
+
+// breadcrumbs, pagination and the "return to" links under a listing
+.breadcrumb {
+    margin: 0;
+    padding: 18px 0 0;
+    border: 0;
+    font-size: 14px;
+    color: $hb-muted;
+
+    a { color: $hb-muted; }
+}
+
+.pagination,
+.pcl-pagination {
+    margin-top: 28px;
+}
+
+// product page: picture on the left, buying details on the right
+.product-info > .pure-g {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px;
+    padding: 24px 0 48px;
+    letter-spacing: normal;
+}
+
+.product-info-image-column,
+.product-info-detail-column {
+    flex: 1 1 380px;
+    width: auto;
+    min-width: 0;
+}
+
+.product-info-image-container {
+    background: $hb-mist;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.product-info-image {
+    width: 100%;
+}
+
+.product-info-additional-images {
+    display: flex;
+    gap: 12px;
+    margin-top: 14px;
+    letter-spacing: normal;
+
+    li {
+        width: 84px;
+        padding: 0;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+}
+
+.product-info-detail-column {
+    h1 { margin: 0 0 14px; }
+
+    hr { border-color: $hb-line; }
+
+    .product-code {
+        font-size: 13px;
+        color: $hb-muted;
+    }
+
+    .product-description {
+        color: #3B524B;
+        line-height: 1.55;
+    }
+}
+
+.product-info-price,
+.product-info-price-special {
+    font-family: $heading-font;
+    font-size: 28px;
+    font-weight: 600;
+}
+
+.product-info-price-special {
+    color: $hb-sale;
+}
+
+.product-info-price-before {
+    font-size: 18px;
+    color: $hb-muted;
+}
+
+.product-option-block {
+    margin: 18px 0;
+}
+
+.product-option-block-name {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.product-option-block-select,
+#quantity {
+    height: 50px;
+    box-sizing: border-box;
+    border: 1px solid #B9C6C1;
+    border-radius: 6px;
+    padding: 0 12px;
+}
+
+.product-option-block-select {
+    min-width: 240px;
+    background: #fff;
+}
+
+#quantity {
+    width: 84px;
+}
+
+.product-add-to-cart {
+    height: 50px;
+    min-width: 220px;
+    font-size: 16px;
+}
+
+// sharing links sit quietly under the description
+.social-share-links a {
+    padding: 6px 10px;
+    border: 1px solid $hb-line;
+    border-radius: 6px;
+    background: none;
+    color: $hb-muted;
+    font-size: 14px;
+}
+
+.product-info-releated-products-container h2,
+.product-reviews h2 {
+    margin-top: 40px;
+    padding-top: 32px;
+    border-top: 1px solid $hb-line;
+    font-size: 26px;
+}
+
+// a category list inside a page slice is short, so its pagination is only noise
+.slice-container .pagination {
+    display: none;
+}
+
+// vehicle search panel
+.rec-vehicle-search__form-container {
+    padding: 28px 32px;
+    background: $hb-mist;
+    border-radius: 12px;
+
+    h3 {
+        margin: 0 0 14px;
+        font-size: 24px;
+    }
+
+    label {
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .select2-container .select2-selection--single {
+        height: 46px;
+        border: 1px solid #B9C6C1;
+        border-radius: 6px;
+    }
+
+    .select2-selection__rendered,
+    .select2-selection__arrow {
+        line-height: 44px;
+        height: 44px;
+    }
+
+    button {
+        height: 46px;
+        padding: 0 24px;
+    }
+}

@@ -1,0 +1,62 @@
+// Shared pieces: page width, links, buttons, headings
+
+$hb-phone: 760px;
+
+.hb-wrap {
+    max-width: $layout-max-width;
+    margin: 0 auto;
+    padding-left: 24px;
+    padding-right: 24px;
+    box-sizing: border-box;
+}
+
+.hb-visually-hidden {
+    position: absolute;
+    left: -9999px;
+}
+
+body {
+    background: #fff;
+}
+
+a {
+    color: $hb-ink;
+
+    &:hover {
+        color: $hb-green-light;
+    }
+}
+
+h1, h2, h3 {
+    font-weight: 600;
+    letter-spacing: -0.3px;
+}
+
+h1 { font-size: 40px; line-height: 1.1; }
+h2 { font-size: 32px; }
+
+#middle .layout-container-inner {
+    padding-left: 24px;
+    padding-right: 24px;
+}
+
+a.button,
+button,
+input[type="submit"],
+.btn {
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+a.button {
+    display: inline-block;
+    padding: 15px 26px;
+    background: $hb-green;
+    color: #fff;
+    text-decoration: none;
+
+    &:hover {
+        background: darken($hb-green, 5%);
+        color: #fff;
+    }
+}

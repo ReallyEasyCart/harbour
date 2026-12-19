@@ -1,0 +1,38 @@
+//
+// Harbour variables, these replace rivendell's
+//
+
+// palette
+$hb-ink: #17332C;
+$hb-green: #1F4D3F;
+$hb-green-light: #1F6B55;
+$hb-muted: #4A5F58;
+$hb-line: #DCE4E0;
+$hb-mist: #EEF2EF;
+$hb-mustard: #F2C14E;
+$hb-sale: #A8321A;
+
+// Fonts
+$default-font: 'Inter', system-ui, sans-serif;
+$heading-font: 'Outfit', 'Inter', sans-serif;
+$default-text-color: $hb-ink;
+$headings-text-color: $hb-ink;
+$default-font-size: 16px;
+$default-line-height: 1.5;
+
+// Layout
+$layout-max-width: 1200px;
+
+// Colors
+$primary-color: $hb-green;
+$primary-color-text: #FFFFFF;
+$secondary-color: $hb-mustard;
+
+$body-bg-color: #FFF;
+$header-bg-color: #FFF;
+$header-text-color: $hb-ink;
+$menu-bg-color: #FFF;
+$middle-bg-color: #FFFFFF;
+$main-bg-color: transparent;
+$footer-bg-color: $hb-ink;
+$footer-text-color: #D5E3DD;

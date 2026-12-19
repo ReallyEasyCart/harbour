@@ -1,0 +1,4 @@
+{
+    "extends": "rivendell",
+    "description": "Harbour REC template, a thin child of rivendell: https://github.com/ReallyEasyCart/harbour"
+}

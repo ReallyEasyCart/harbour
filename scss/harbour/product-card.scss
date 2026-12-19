@@ -1,0 +1,94 @@
+// Product card and the grids it sits in: 4 across, 2 across on tablet and phone
+
+.pcl-products-container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    letter-spacing: normal;
+}
+
+.hb-card-container {
+    width: auto; // the grid sizes the cards, not responsive-base's column widths
+    min-width: 0;
+}
+
+.hb-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: left;
+    text-decoration: none;
+    color: $hb-ink;
+
+    &:hover .hb-card__name { text-decoration: underline; }
+
+    p { margin: 0; }
+}
+
+.hb-card__image {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1 / 1;
+    background: $hb-mist;
+    border-radius: 10px;
+    overflow: hidden;
+
+    img {
+        max-width: 100%;
+        max-height: 100%;
+    }
+}
+
+.hb-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 1;
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: $hb-ink;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.hb-badge--sale {
+    background: $hb-sale;
+}
+
+.hb-card__name {
+    margin: 2px 0 0;
+    font-family: $default-font;
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: 0;
+}
+
+.hb-card__price {
+    font-size: 15px;
+
+    s { color: $hb-muted; }
+}
+
+.hb-card__price-sale {
+    color: $hb-sale;
+}
+
+.hb-card__note {
+    font-size: 13px;
+    color: $hb-muted;
+}
+
+@media (max-width: 900px) {
+    .pcl-products-container { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+    .pcl-products-container { gap: 12px; }
+    .hb-card__name { font-size: 15px; }
+}
