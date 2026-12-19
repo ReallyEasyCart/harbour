@@ -40,10 +40,6 @@ h2 { font-size: 32px; }
     padding-right: 24px;
 }
 
-html {
-    scrollbar-gutter: stable; // the page keeps its width when the phone menu hides the scrollbar
-}
-
 .hb-phone-only {
     display: none !important;
 

@@ -263,6 +263,11 @@ body.hb-drawer-open {
     overflow: hidden;
 }
 
+// the page keeps its width while the menu hides the scrollbar (only then, modals make their own room)
+html:has(.hb-drawer-open) {
+    scrollbar-gutter: stable;
+}
+
 @media (max-width: $hb-phone) {
     .hb-announce {
         font-size: 13px;
