@@ -25,6 +25,8 @@
         color: $footer-text-color;
         text-decoration: none;
 
+        overflow-wrap: anywhere;
+
         &:hover { color: #fff; text-decoration: underline; }
     }
 }
