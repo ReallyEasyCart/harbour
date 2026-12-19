@@ -81,6 +81,14 @@
     margin-top: 28px;
 }
 
+.category-info > p:last-child {
+    font-size: 14px;
+    color: $hb-muted;
+
+    .generated_button { @include hb-mini-button; }
+    strong { font-weight: 400; }
+}
+
 // product page: picture on the left, buying details on the right
 .product-info > .pure-g {
     display: flex;
@@ -121,20 +129,33 @@
     }
 }
 
+// the buying details read: code, name, price, short description, options, add to basket, then the rest
 .product-info-detail-column {
-    h1 { margin: 0 0 14px; }
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
 
-    hr { border-color: $hb-line; }
+    > * { margin: 0; max-width: 100%; }
+    > hr { display: none; }
 
     .product-code {
+        order: -3;
         font-size: 13px;
         color: $hb-muted;
     }
 
+    h1 { order: -2; }
+    > [itemprop="offers"],
+    .hb-product-intro { order: -1; }
+
+    .hb-product-intro,
     .product-description {
         color: #3B524B;
         line-height: 1.55;
     }
+
+    .product-rating { margin-left: 8px; font-size: 15px; }
 }
 
 .product-info-price,
@@ -153,13 +174,27 @@
     color: $hb-muted;
 }
 
-.product-option-block {
-    margin: 18px 0;
+// options, add-ons and tickboxes each take a row, then quantity and the button share one
+#product-add-to-cart-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px 12px;
+    width: 100%;
+
+    > div { flex: 0 0 100%; }
+    > label { font-size: 15px; font-weight: 600; }
+}
+
+.product-options {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
 }
 
 .product-option-block-name {
     display: block;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
     font-size: 15px;
     font-weight: 600;
 }
@@ -167,6 +202,7 @@
 .product-option-block-select,
 #quantity {
     height: 50px;
+    margin: 0;
     box-sizing: border-box;
     border: 1px solid #B9C6C1;
     border-radius: 6px;
@@ -183,19 +219,82 @@
 }
 
 .product-add-to-cart {
+    flex: 1 1 220px;
     height: 50px;
-    min-width: 220px;
+    margin: 0;
     font-size: 16px;
 }
 
-// sharing links sit quietly under the description
-.social-share-links a {
-    padding: 6px 10px;
-    border: 1px solid $hb-line;
+// add-ons and tickboxes: a tick, then what it adds
+.product-addons,
+.product-tickboxes {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 15px;
+}
+
+.product-addons__label,
+.product-tickboxes__label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    cursor: pointer;
+
+    input[type="checkbox"] {
+        flex: none;
+        width: 20px;
+        height: 20px;
+        margin: 0;
+        accent-color: $hb-green;
+    }
+}
+
+.product-addons__image img {
+    display: block;
+    width: 44px;
+    height: 44px;
     border-radius: 6px;
-    background: none;
-    color: $hb-muted;
-    font-size: 14px;
+}
+
+.product-addons__name { font-weight: 500; }
+.product-addons__additional_details { font-size: 14px; color: $hb-muted; }
+.product-tickboxes__name { margin: 0 0 4px; font-weight: 600; }
+
+// sharing links sit quietly under the description
+.social-share-links {
+    margin: 0;
+
+    a { @include hb-mini-button; }
+}
+
+// fitment: one row per vehicle
+.product-info-filter-tags h2 {
+    margin-top: 40px;
+    padding-top: 32px;
+    border-top: 1px solid $hb-line;
+    font-size: 26px;
+}
+
+ul.product-info-filter-tags-list {
+    display: block;
+    max-width: 720px;
+    margin: 0;
+    font-size: 15px;
+
+    > li {
+        display: flex;
+        margin: 0;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 12px 0;
+        border-bottom: 1px solid $hb-line;
+    }
+
+    strong { font-weight: 500; }
+    span { color: #3B524B; }
 }
 
 .product-info-releated-products-container h2,
@@ -211,10 +310,11 @@
     display: none;
 }
 
-// vehicle search panel
+// vehicle picker: a white card with the fields two across and the button under them
 .rec-vehicle-search__form-container {
-    padding: 28px 32px;
-    background: $hb-mist;
+    padding: 28px;
+    background: #fff;
+    border: 1px solid $hb-line;
     border-radius: 12px;
 
     h3 {
@@ -223,9 +323,13 @@
     }
 
     label {
+        display: block;
+        margin-bottom: 6px;
         font-size: 14px;
         font-weight: 600;
     }
+
+    .select2-container { width: 100% !important; }
 
     .select2-container .select2-selection--single {
         height: 46px;
@@ -240,7 +344,65 @@
     }
 
     button {
-        height: 46px;
+        width: 100%;
+        height: 52px;
+        margin: 0;
+        font-size: 16px;
+    }
+}
+
+.rec-vehicle-search .rec-vehicle-search__form,
+.rec-vehicle-search.rec-vehicle-search--extra-fields .rec-vehicle-search__form {
+    grid-template-areas: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+
+    > div { grid-area: auto; }
+    > .rec-vehicle-search__search { grid-column: 1 / -1; }
+}
+
+.rec-vehicle-search__not-found {
+    display: inline-block;
+    margin-top: 14px;
+    font-size: 14px;
+    color: $hb-muted;
+}
+
+// a hero followed by the vehicle picker share one panel: words on the left, picker on the right
+@media (min-width: 901px) {
+    #middle .slices-outer-container:has(> .slice-container--apps-vehicle_search) {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: $layout-max-width;
+        margin: 0 auto;
         padding: 0 24px;
+
+        > .slice-container {
+            grid-column: 1 / -1;
+            padding-left: 0;
+            padding-right: 0;
+
+            > .slice-container__inner { padding-left: 0; padding-right: 0; }
+        }
+
+        > .slice-container:has(.hb-hero) {
+            grid-column: 1;
+            display: flex;
+
+            > .slice-container__inner { display: flex; width: 100%; }
+            .hb-hero { flex: 1; border-radius: 12px 0 0 12px; }
+        }
+
+        > .slice-container--apps-vehicle_search {
+            grid-column: 2;
+            display: flex;
+            align-items: center;
+            padding: 40px 40px 40px 0;
+            background: $hb-mist;
+            border-radius: 0 12px 12px 0;
+
+            > .slice-container__inner { width: 100%; }
+            .rec-vehicle-search__form-container { border: 0; }
+        }
     }
 }

@@ -40,23 +40,82 @@ h2 { font-size: 32px; }
     padding-right: 24px;
 }
 
+html {
+    scrollbar-gutter: stable; // the page keeps its width when the phone menu hides the scrollbar
+}
+
+.hb-phone-only {
+    display: none !important;
+
+    @media (max-width: $hb-phone) { display: flex !important; }
+}
+
+// every kind of button the platform prints, so they all match
 a.button,
 button,
 input[type="submit"],
+input[type="button"],
+.generated_button,
+.rec-btn,
 .btn {
     border-radius: 6px;
     font-weight: 600;
 }
 
-a.button {
+a.button,
+a.generated_button {
     display: inline-block;
+    padding: 12px 22px;
+    text-decoration: none;
+}
+
+a.button {
     padding: 15px 26px;
     background: $hb-green;
     color: #fff;
-    text-decoration: none;
 
     &:hover {
         background: darken($hb-green, 5%);
         color: #fff;
+    }
+}
+
+// small outlined button for secondary actions: sharing links, "return to" links
+@mixin hb-mini-button {
+    display: inline-block;
+    padding: 6px 10px;
+    border: 1px solid $hb-line;
+    border-radius: 6px;
+    background: none;
+    color: $hb-muted;
+    font-size: 14px;
+    font-weight: 400;
+    text-decoration: none;
+
+    &:hover {
+        border-color: $hb-muted;
+        background: none;
+        color: $hb-ink;
+    }
+}
+
+// bare icon button or link, used in the header
+.hb-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    height: 44px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: $hb-ink;
+
+    &:hover,
+    &:active {
+        border: 0;
+        background: none;
+        color: $hb-green-light;
     }
 }

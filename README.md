@@ -13,10 +13,13 @@ then `responsive-base`.
 | `scss/harbour.scss` + `scss/harbour/*` | Everything else: header, footer, product card and page styles |
 | `css/site.css.twig` | Loads rivendell's `site.scss`, then `harbour.scss` |
 | `html/main.html.twig` | Adds the Outfit and Inter fonts |
-| `html/sections/header.html.twig` | Announcement bar, search, basket total, category menu, phone menu drawer |
+| `html/sections/header.html.twig` | Announcement bar, search, basket total, category menu, phone icons and menu drawer |
+| `html/sections/menu.html.twig` | Menu links, with the back and "View all" rows the phone drawer's sub menus need |
 | `html/sections/footer.html.twig` | Link columns |
 | `html/store/product.html.twig` | Product card |
-| `js/site.js.twig` + `js/harbour.js` | Phone menu drawer |
+| `html/store/product_info.html.twig` | Extends responsive-base's product page to add the short description under the price |
+| `html/store/product_info/product_tags.html.twig` | Vehicle fitment as one row per vehicle |
+| `js/site.js.twig` + `js/harbour.js` | Phone menu drawer and search |
 
 ## Using it
 

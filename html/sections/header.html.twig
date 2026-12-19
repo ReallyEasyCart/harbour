@@ -1,10 +1,14 @@
 <div class="hb-announce">Free UK delivery on orders over £50 - trade accounts welcome</div>
 
+{# desktop shows the search box and text links, phones swap them for icons and open the search with one #}
 <header class="hb-header" role="banner">
     <div class="hb-wrap hb-header__main">
 
-        <button type="button" class="hb-header__menu-button" data-hb-menu="open" aria-label="Open menu">
-            <i class="fa fa-bars fa-lg" aria-hidden="true"></i>
+        <button type="button" class="hb-icon hb-phone-only" data-hb-menu="open" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <button type="button" class="hb-icon hb-phone-only" data-hb-search aria-label="Search">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
         </button>
 
         <a class="hb-logo" href="{{ directory }}">
@@ -25,21 +29,27 @@
         </form>
 
         <nav class="hb-account" aria-label="Account">
-            {% if user.is_logged_in %}
-                <a href="/admin/">Your account</a>
-            {% else %}
-                <a href="/login.php">Sign in</a>
-            {% endif %}
-            <a href="/shop.php?p=view_cart" class="open-cart">
-                Basket <span data-format="(%d)" class="cart-qty">({{ cart.qty }})</span>
-                {% if cart.qty != 0 %}{{ currency }}{{ cart.total_inc_vat }}{% endif %}
+            <a href="{{ user.is_logged_in ? '/admin/' : '/login.php' }}" class="hb-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.2-6.5 8-6.5s7 2 8 6.5"/></svg>
+                <span>{{ user.is_logged_in ? 'Your account' : 'Sign in' }}</span>
+            </a>
+            <a href="/shop.php?p=view_cart" class="hb-icon open-cart">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+                <span>
+                    Basket <span data-format="(%d)" class="cart-qty">({{ cart.qty }})</span>
+                    {% if cart.qty != 0 %}{{ currency }}{{ cart.total_inc_vat }}{% endif %}
+                </span>
+                <b data-format="%d" class="hb-icon__count cart-qty">{{ cart.qty }}</b>
             </a>
         </nav>
 
     </div>
 
     <nav class="hb-nav" aria-label="Categories">
-        <ul class="hb-wrap hb-nav__list">{{ header.menu }}</ul>
+        <ul class="hb-wrap hb-nav__list">
+            {{ header.menu }}
+            <li class="hb-nav__all hb-phone-only"><button type="button" data-hb-menu="open">All categories</button></li>
+        </ul>
     </nav>
 </header>
 
@@ -48,18 +58,22 @@
     <div class="hb-drawer__panel">
         <div class="hb-drawer__head">
             <strong>Shop</strong>
-            <button type="button" data-hb-menu="close" aria-label="Close menu"><i class="fa fa-times fa-lg" aria-hidden="true"></i></button>
+            <button type="button" class="hb-icon" data-hb-menu="close" aria-label="Close menu">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
         </div>
-        <ul class="hb-drawer__list">{{ header.menu }}</ul>
-        <ul class="hb-drawer__list hb-drawer__list--account">
-            {% if user.is_logged_in %}
-                <li><a href="/admin/">Your account</a></li>
-                <li><a href="/pages/logout.php">Sign out</a></li>
-            {% else %}
-                <li><a href="/login.php">Sign in</a></li>
-            {% endif %}
-            <li><a href="/customer_home.php?p=previous_buys">Track my order</a></li>
-        </ul>
+        <div class="hb-drawer__body">
+            <ul class="hb-drawer__list">{{ header.menu }}</ul>
+            <ul class="hb-drawer__list hb-drawer__list--account">
+                {% if user.is_logged_in %}
+                    <li><a href="/admin/">Your account</a></li>
+                    <li><a href="/pages/logout.php">Sign out</a></li>
+                {% else %}
+                    <li><a href="/login.php">Sign in</a></li>
+                {% endif %}
+                <li><a href="/customer_home.php?p=previous_buys">Track my order</a></li>
+            </ul>
+        </div>
     </div>
     <button type="button" class="hb-drawer__backdrop" data-hb-menu="close" aria-label="Close menu"></button>
 </div>

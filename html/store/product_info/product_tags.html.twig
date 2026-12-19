@@ -1,0 +1,16 @@
+{# Product filter tags, e.g. the vehicles a product fits, one row per tag: "Volkswagen Golf" then "Hatchback - 2020 on" #}
+{% if title %}
+    <h2>{{ title }}</h2>
+{% endif %}
+
+<ul class="product-info-filter-tags-list">
+    {% for group in groups %}
+        {% for tag in group.tags %}
+            {% set parts = tag.title|split(' &gt; ') %}
+            <li>
+                <strong>{{ group.title }} {{ parts[0] }}</strong>
+                <span>{{ parts|slice(1)|join(' - ') }}</span>
+            </li>
+        {% endfor %}
+    {% endfor %}
+</ul>

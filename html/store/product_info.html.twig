@@ -1,0 +1,10 @@
+{% extends "@responsive-base/html/store/product_info.html.twig" %}
+
+{# the short description sits under the price, the full one stays further down #}
+{% block product_info_price_area %}
+    {{ parent() }}
+
+    {% if product.short_desc %}
+    <p class="hb-product-intro">{{ product.short_desc }}</p>
+    {% endif %}
+{% endblock %}

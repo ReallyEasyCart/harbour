@@ -1,0 +1,18 @@
+{# Menu links. A link with sub links keeps its own href, its list starts with a back button and a "View all" link for the phone drawer #}
+{% macro links(links, active_slug, is_footer) %}
+    {% for link in links %}
+        {% set has_sub = link.sub_links|length > 0 and not is_footer %}
+        <li class="{% if active_slug == link.slug or active_slug in link.sub_slugs %}is-current{% endif %}{% if has_sub %} has-sub{% endif %}">
+            <a href="{{ link.href }}">{{ link.name }}</a>
+            {% if has_sub %}
+            <ul>
+                <li class="hb-sub-back"><button type="button" data-hb-sub="close">{{ link.name }}</button></li>
+                <li class="hb-sub-all"><a href="{{ link.href }}">View all {{ link.name|lower }}</a></li>
+                {{ _self.links(link.sub_links, active_slug, false) }}
+            </ul>
+            {% endif %}
+        </li>
+    {% endfor %}
+{% endmacro %}
+
+{{ _self.links(links, active_slug, is_footer) }}
