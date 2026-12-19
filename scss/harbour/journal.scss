@@ -1,0 +1,108 @@
+// Journal: the list of posts and a post itself
+
+.blog-category-breadcrumbs,
+.blog-post-breadcrumbs {
+    font-size: 13px;
+    color: $hb-muted;
+
+    em { font-style: normal; }
+}
+
+// categories, a row of pills above the posts
+.blog-category-sub-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 28px;
+}
+
+.hb-journal-topic {
+    padding: 8px 16px;
+    border: 1px solid $hb-line;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover { border-color: $hb-green; color: $hb-green; }
+}
+
+.blog-category-sub-posts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px 24px;
+    margin-bottom: 32px;
+}
+
+.hb-post-card {
+    @include hb-post-card;
+
+    .blog-post-link {
+        @include hb-post-card-link;
+        order: -1;
+    }
+}
+
+// a post: one narrow column that is easy to read
+.blog-post {
+    max-width: 720px;
+    margin: 0 auto;
+
+    aside {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 18px;
+        margin: 12px 0 28px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid $hb-line;
+        font-size: 14px;
+        color: $hb-muted;
+
+        p { margin: 0; }
+        a { color: inherit; }
+    }
+}
+
+.blog-post .media-object-bd { text-align: left; }
+.blog-post-title { margin: 8px 0 0; }
+
+.blog-post-image-container {
+    float: none;
+    margin: 0 0 24px;
+
+    img {
+        display: block;
+        width: 100%;
+        border-radius: 12px;
+    }
+}
+
+.blog-post-content {
+    font-size: 18px;
+    line-height: 1.7;
+
+    img { max-width: 100%; height: auto; border-radius: 10px; }
+}
+
+.blog-post-social-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    margin: 32px 0;
+    padding: 16px 0 0;
+    border-top: 1px solid $hb-line;
+    list-style: none;
+    font-size: 14px;
+    color: $hb-muted;
+
+    li { margin: 0; padding: 0; }
+    a { color: $hb-muted; font-size: 18px; }
+}
+
+.blog-recommend { cursor: pointer; }
+
+@media (max-width: $hb-phone) {
+    .blog-category-sub-posts { grid-template-columns: 1fr; }
+    .blog-post-content { font-size: 17px; }
+}

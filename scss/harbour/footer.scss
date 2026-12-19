@@ -37,6 +37,17 @@
     gap: 32px;
 }
 
+// address, phone and email, each after its icon
+.hb-footer__contact li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 5px 0;
+
+    svg { flex: none; margin-top: 2px; }
+    a { padding: 0; }
+}
+
 .hb-footer__legal {
     margin-top: 32px;
     padding-top: 20px;

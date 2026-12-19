@@ -219,13 +219,15 @@
 }
 
 .product-add-to-cart {
-    flex: 1 1 220px;
+    min-width: 220px;
     height: 50px;
     margin: 0;
     font-size: 16px;
 }
 
-// add-ons and tickboxes: a tick, then what it adds
+#product-add-to-cart-form .product-add-to-cart { flex: 1 1 220px; }
+
+// add-ons and tickboxes: a bordered row each, green once ticked
 .product-addons,
 .product-tickboxes {
     display: flex;
@@ -234,12 +236,31 @@
     font-size: 15px;
 }
 
+.product-addons__block,
+.product-tickboxes__label {
+    width: auto;
+    min-width: 0;
+    margin: 0;
+    border: 1px solid $hb-line;
+    border-radius: 8px;
+    box-shadow: none;
+
+    &:hover { border-color: #B9C6C1; background: none; }
+
+    &:has(input:checked) {
+        border-color: $hb-green;
+        background: $hb-mist;
+    }
+}
+
 .product-addons__label,
 .product-tickboxes__label {
     display: flex;
+    flex-wrap: nowrap;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     min-height: 44px;
+    padding: 10px 14px;
     cursor: pointer;
 
     input[type="checkbox"] {
@@ -251,16 +272,75 @@
     }
 }
 
+.product-addons__checkbox,
+.product-addons__image { padding: 0; }
+
 .product-addons__image img {
     display: block;
-    width: 44px;
-    height: 44px;
+    width: 48px;
+    height: 48px;
     border-radius: 6px;
 }
 
-.product-addons__name { font-weight: 500; }
-.product-addons__additional_details { font-size: 14px; color: $hb-muted; }
+// name on the left, what it adds to the price on the right
+.product-addons__main {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px 12px;
+    padding: 0;
+}
+
+.product-addons__name { font-weight: 600; }
+.product-addons__price { font-weight: 600; white-space: nowrap; &::before { content: "+ "; } }
+.product-addons__additional_details { flex-basis: 100%; font-size: 14px; color: $hb-muted; }
 .product-tickboxes__name { margin: 0 0 4px; font-weight: 600; }
+
+// what a set is made of, or the set a product comes in: a bordered row each
+.hb-set {
+    width: 100%;
+    margin: 4px 0 18px;
+
+    h2 {
+        margin: 0 0 8px;
+        font-family: $default-font;
+        font-size: 15px;
+        letter-spacing: 0;
+    }
+
+    ul {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 8px 14px 8px 8px;
+        border: 1px solid $hb-line;
+        border-radius: 8px;
+        font-size: 15px;
+        font-weight: 600;
+        text-decoration: none;
+
+        &:hover { border-color: $hb-green; }
+    }
+
+    img {
+        width: 48px;
+        height: 48px;
+        border-radius: 6px;
+        background: $hb-mist;
+    }
+
+    strong { margin-left: auto; }
+}
 
 // sharing links sit quietly under the description
 .social-share-links {
@@ -337,8 +417,8 @@ ul.product-info-filter-tags-list {
         border-radius: 6px;
     }
 
-    .select2-selection__rendered,
-    .select2-selection__arrow {
+    .select2-container .select2-selection--single .select2-selection__rendered,
+    .select2-container .select2-selection--single .select2-selection__arrow {
         line-height: 44px;
         height: 44px;
     }
@@ -350,6 +430,8 @@ ul.product-info-filter-tags-list {
         font-size: 16px;
     }
 }
+
+.rec-vehicle-search:not(.rec-vehicle-search--floating) { padding: 0; }
 
 .rec-vehicle-search .rec-vehicle-search__form,
 .rec-vehicle-search.rec-vehicle-search--extra-fields .rec-vehicle-search__form {
@@ -368,40 +450,35 @@ ul.product-info-filter-tags-list {
     color: $hb-muted;
 }
 
-// a hero followed by the vehicle picker share one panel: words on the left, picker on the right
+// a hero followed by the vehicle picker share one band: words on the left, picker on the right
 @media (min-width: 901px) {
     #middle .slices-outer-container:has(> .slice-container--apps-vehicle_search) {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        max-width: $layout-max-width;
-        margin: 0 auto;
-        padding: 0 24px;
 
-        > .slice-container {
-            grid-column: 1 / -1;
-            padding-left: 0;
-            padding-right: 0;
+        > .slice-container { grid-column: 1 / -1; }
 
-            > .slice-container__inner { padding-left: 0; padding-right: 0; }
-        }
-
-        > .slice-container:has(.hb-hero) {
-            grid-column: 1;
+        > .slice-container:has(.hb-hero),
+        > .slice-container--apps-vehicle_search {
             display: flex;
+            align-items: center;
+            margin-top: 0;
+            background: $hb-mist;
 
-            > .slice-container__inner { display: flex; width: 100%; }
-            .hb-hero { flex: 1; border-radius: 12px 0 0 12px; }
+            > .slice-container__inner {
+                width: 100%;
+                max-width: $layout-max-width / 2;
+                margin: 0 0 0 auto;
+            }
         }
+
+        > .slice-container:has(.hb-hero) { grid-column: 1; }
 
         > .slice-container--apps-vehicle_search {
             grid-column: 2;
-            display: flex;
-            align-items: center;
-            padding: 40px 40px 40px 0;
-            background: $hb-mist;
-            border-radius: 0 12px 12px 0;
+            padding: 48px 0;
 
-            > .slice-container__inner { width: 100%; }
+            > .slice-container__inner { margin: 0 auto 0 0; }
             .rec-vehicle-search__form-container { border: 0; }
         }
     }

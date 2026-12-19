@@ -4,16 +4,19 @@
     margin-top: 28px;
 }
 
-// hero, a content slice whose content is wrapped in .hb-hero
+// hero, a content slice whose content is wrapped in .hb-hero: a mist band the full width of the page
+.slice-container:has(.hb-hero) {
+    margin-top: 0;
+    background: $hb-mist;
+}
+
 .hb-hero {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 20px;
     justify-content: center;
-    padding: 56px 40px;
-    background: $hb-mist;
-    border-radius: 12px;
+    padding: 56px 0;
 
     p, h1 { margin: 0; }
 
@@ -42,23 +45,23 @@
 // the home page's hero adds the living room picture
 .hb-hero--room {
     min-height: 340px;
-    background: $hb-mist url("/views/harbour/demo/images/hero.png") no-repeat right 40px center / auto 78%;
+    background: url("/views/harbour/demo/images/hero.png") no-repeat right center / auto 78%;
 }
 
-// offer band, a content slice whose content is wrapped in .hb-band
+// offer band, a content slice whose content is wrapped in .hb-band: words on the left, button on the right
 .hb-band {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: 1fr auto;
     align-items: center;
-    gap: 6px 20px;
+    gap: 6px 24px;
     padding: 34px 36px;
     background: $hb-mustard;
     border-radius: 12px;
 
     h2, p { margin: 0; }
-    h2 { flex-basis: 100%; font-size: 28px; }
+    h2 { font-size: 28px; }
     p { color: #3D3210; }
-    p:last-child { margin-left: auto; }
+    p:last-child { grid-column: 2; grid-row: 1 / span 2; }
 
     a.button { background: $hb-ink; }
 }
@@ -94,34 +97,39 @@
     }
 }
 
-// journal
+// journal: a coloured block, the category, then the title and a line about it
 .slice-article-style-list {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
+    gap: 24px;
 
-    > li {
-        width: auto;
-        padding: 24px;
-        border: 1px solid $hb-line;
-        border-radius: 10px;
-    }
+    > li { width: auto; padding: 0; }
 
-    h3 { margin: 0 0 6px; font-size: 20px; }
-    p { margin: 0 0 10px; color: $hb-muted; }
-    a { font-weight: 600; }
+    .cb-feature { @include hb-post-card; }
+    .cb-feature__link { order: -1; }
+    .cb-feature__link a { @include hb-post-card-link; }
 }
 
 @media (max-width: $hb-phone) {
     .hb-hero {
-        padding: 32px 20px;
+        padding: 32px 0;
 
         h1 { font-size: 36px; }
     }
 
+    // the picture drops under the words
     .hb-hero--room {
         min-height: 0;
-        background-image: none;
+        padding-bottom: 232px;
+        background-position: center bottom 24px;
+        background-size: auto 190px;
+    }
+
+    .hb-band {
+        grid-template-columns: 1fr;
+        padding: 28px 24px;
+
+        p:last-child { grid-column: 1; grid-row: auto; margin-top: 12px; }
     }
 
     .slice-article-style-list { grid-template-columns: 1fr; }

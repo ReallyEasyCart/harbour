@@ -7,4 +7,28 @@
     {% if product.short_desc %}
     <p class="hb-product-intro">{{ product.short_desc }}</p>
     {% endif %}
+
+    {# a set lists what is in it #}
+    {% if product.components %}
+    <div class="hb-set">
+        <h2>In this set</h2>
+        <ul>
+            {% for part in product.components %}
+            <li><a href="{{ part.link }}"><img src="{{ part.image }}" alt="" loading="lazy">{{ part.qty }} x {{ part.name }}</a></li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    {# and a product that comes in a set points to it #}
+    {% if product.bundles %}
+    <div class="hb-set">
+        <h2>Also in a set</h2>
+        <ul>
+            {% for bundle in product.bundles %}
+            <li><a href="{{ bundle.product.link }}"><img src="{{ bundle.product.image }}" alt="" loading="lazy">{{ bundle.product.name }}<strong>{{ currency }}{{ bundle.product.price | money }}</strong></a></li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
 {% endblock %}

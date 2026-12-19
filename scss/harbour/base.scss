@@ -65,6 +65,12 @@ a.generated_button {
     text-decoration: none;
 }
 
+// link buttons keep their own text colour on hover
+a.generated_button:hover,
+a.rec-btn:hover {
+    color: $primary-color-text;
+}
+
 a.button {
     padding: 15px 26px;
     background: $hb-green;
@@ -115,3 +121,38 @@ a.button {
         color: $hb-green-light;
     }
 }
+
+// journal card: a coloured block, a small label, then the title and a line about it
+@mixin hb-post-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    &::before {
+        content: "";
+        order: -2;
+        height: 150px;
+        border-radius: 10px;
+        background: $hb-green;
+    }
+
+    h2, h3 { margin: 0; font-size: 21px; }
+    p { margin: 0; font-size: 15px; color: #3B524B; }
+}
+
+// the card's link reads as its label, and the whole card is the click target
+@mixin hb-post-card-link {
+    font-size: 13px;
+    font-weight: 400;
+    color: $hb-muted;
+    text-decoration: none;
+
+    &::after { content: ""; position: absolute; inset: 0; }
+}
+
+li:nth-child(3n + 2) > .cb-feature::before,
+.hb-post-card:nth-child(3n + 2)::before { background: $hb-clay; }
+
+li:nth-child(3n) > .cb-feature::before,
+.hb-post-card:nth-child(3n)::before { background: $hb-sage; }
