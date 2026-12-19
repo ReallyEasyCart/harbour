@@ -92,3 +92,10 @@
     .pcl-products-container { gap: 12px; }
     .hb-card__name { font-size: 15px; }
 }
+
+// out of stock: only the picture fades, so the name and price stay readable
+.hb-card.pcl-product-each-out-of-stock {
+    opacity: 1;
+
+    .pcl-product-each-image { opacity: 0.5; }
+}
