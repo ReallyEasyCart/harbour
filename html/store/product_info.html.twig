@@ -1,5 +1,21 @@
 {% extends "@responsive-base/html/store/product_info.html.twig" %}
 
+{# the product code leads, above the name, so it is left out of its usual place further down #}
+{% block product_info_name %}
+    {% if product.code != '' %}
+    <p class="product-code" itemprop="sku">Code: {{ product.code }}</p>
+    {% else %}
+    <p class="product-code" itemprop="productID">ID: {{ product.id }}</p>
+    {% endif %}
+    {% if product.customer_code|default('') != '' %}
+    <p class="product-customer-code">Your Code: {{ product.customer_code }}</p>
+    {% endif %}
+
+    {{ parent() }}
+{% endblock %}
+
+{% block product_info_code %}{% endblock %}
+
 {# the short description sits under the price, the full one stays further down #}
 {% block product_info_price_area %}
     {{ parent() }}

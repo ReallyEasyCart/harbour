@@ -16,8 +16,8 @@ then `responsive-base`.
 | `html/sections/header.html.twig` | Announcement bar, search, basket total, category menu, phone icons and menu drawer |
 | `html/sections/menu.html.twig` | Menu links, with the back and "View all" rows the phone drawer's sub menus need |
 | `html/sections/footer.html.twig` | Link columns, and the address, phone and email with their icons |
-| `html/store/product.html.twig` | Product card |
-| `html/store/product_info.html.twig` | Extends responsive-base's product page to add the short description under the price, and what a set is made of |
+| `html/store/product.html.twig` | Extends responsive-base's product card: its own badge, a bigger picture, the name without the code, and a stock note under the price |
+| `html/store/product_info.html.twig` | Extends responsive-base's product page: the product code above the name, the short description under the price, and what a set is made of |
 | `html/store/product_info/product_tags.html.twig` | Vehicle fitment as one row per vehicle |
 | `html/blog/category.html.twig` | Journal categories as a row of pills |
 | `html/blog/item.html.twig` | Journal post card: category, date, title and a line about it |

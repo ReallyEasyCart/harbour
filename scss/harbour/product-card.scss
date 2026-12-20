@@ -7,12 +7,12 @@
     letter-spacing: normal;
 }
 
-.hb-card-container {
+.pcl-products-container .pcl-product-each-container {
     width: auto; // the grid sizes the cards, not responsive-base's column widths
     min-width: 0;
 }
 
-.hb-card {
+.pcl-product-each {
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -23,12 +23,12 @@
     text-decoration: none;
     color: $hb-ink;
 
-    &:hover .hb-card__name { text-decoration: underline; }
+    &:hover h3 { text-decoration: underline; }
 
     p { margin: 0; }
 }
 
-.hb-card__image {
+.pcl-product-each-image-container {
     position: relative;
     display: flex;
     align-items: center;
@@ -61,23 +61,31 @@
     background: $hb-sale;
 }
 
-.hb-card__name {
-    margin: 2px 0 0;
-    font-family: $default-font;
-    font-size: 17px;
-    font-weight: 500;
-    letter-spacing: 0;
+.pcl-product-each-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    h3 {
+        margin: 2px 0 0;
+        font-family: $default-font;
+        font-size: 17px;
+        font-weight: 500;
+        letter-spacing: 0;
+    }
 }
 
-.hb-card__price {
+// the sale price leads, with the old one struck through after it
+.pcl-product-each-price {
+    display: flex;
+    gap: 6px;
     font-size: 15px;
-
-    s { color: $hb-muted; }
+    font-weight: 700;
 }
 
-.hb-card__price-sale {
-    color: $hb-sale;
-}
+.pcl-product-each-price-special { order: -1; color: $hb-sale; }
+.pcl-product-each-price-before { font-weight: 400; color: $hb-muted; text-decoration: line-through; }
+.pcl-product-each-coming-soon { font-weight: 400; color: $hb-muted; }
 
 .hb-card__note {
     font-size: 13px;
@@ -90,11 +98,11 @@
 
 @media (max-width: 600px) {
     .pcl-products-container { gap: 12px; }
-    .hb-card__name { font-size: 15px; }
+    .pcl-product-each-content h3 { font-size: 15px; }
 }
 
 // out of stock: only the picture fades, so the name and price stay readable
-.hb-card.pcl-product-each-out-of-stock {
+.pcl-product-each.pcl-product-each-out-of-stock {
     opacity: 1;
 
     .pcl-product-each-image { opacity: 0.5; }

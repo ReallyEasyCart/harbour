@@ -1,40 +1,35 @@
-<div class="pcl-product-each-container hb-card-container">
-    <a href="{{ product.link }}" class="pcl-product-each hb-card{% if not product.is_in_stock %} pcl-product-each-out-of-stock{% endif %}" data-product-id="{{ product.id }}">
-        <div class="hb-card__image">
+{% extends "@responsive-base/html/store/product.html.twig" %}
 
-            {% if product.banner_text != '' %}
-                <span class="hb-badge" data-banner-background-color="{{ product.banner_color }}">{{ product.banner_text }}</span>
-            {% elseif product.is_special_offer %}
-                <span class="hb-badge hb-badge--sale">Sale</span>
-            {% elseif not product.is_in_stock and product.back_in_stock_date %}
-                <span class="hb-badge">Back {{ product.back_in_stock_date|date('j M') }}</span>
-            {% endif %}
+{# a badge for the product's own banner text, a sale or a back in stock date #}
+{% block product_banner %}
+    {% if product.banner_text != '' %}
+        <span class="hb-badge" data-banner-background-color="{{ product.banner_color }}">{{ product.banner_text }}</span>
+    {% elseif product.is_special_offer %}
+        <span class="hb-badge hb-badge--sale">Sale</span>
+    {% elseif not product.is_in_stock and product.back_in_stock_date %}
+        <span class="hb-badge">Back {{ product.back_in_stock_date|date('j M') }}</span>
+    {% endif %}
+{% endblock %}
 
-            {{ picture(product.image, { alt: product.name, thumbnail: '400x400', class: 'pcl-product-each-image' }) }}
-        </div>
+{# a bigger picture than the base card's #}
+{% block product_image %}
+    {{ picture(product.image, { alt: product.name, thumbnail: '400x400', class: 'pcl-product-each-image' }) }}
+{% endblock %}
 
-        <h3 class="hb-card__name">{{ product.name }}</h3>
+{# the name without the product code, which stays on the product page #}
+{% block product_name %}
+    <h3>{{ product.name }}{% if product.customer_code|default('') != '' %} <small class="product-customer-code">(Your Code: {{ product.customer_code }})</small>{% endif %}</h3>
+{% endblock %}
 
-        {% if product.is_enquiry_only %}
-            <p class="hb-card__note">Made to order - enquire</p>
-        {% elseif product.show_prices %}
-            <p class="hb-card__price">
-                {% if product.is_special_offer %}
-                    <strong class="hb-card__price-sale">{{ currency }}{{ product.special_price }}</strong>
-                    <s>{{ currency }}{{ product.price }}</s>
-                {% else %}
-                    <strong>{{ currency }}{{ product.price }}</strong>
-                {% endif %}
-            </p>
-            {% if not product.is_in_stock %}
-                <p class="hb-card__note">Out of stock</p>
-            {% elseif not product.has_options %}
-                <p class="hb-card__note">In stock</p>
-            {% endif %}
-        {% endif %}
+{# the base price line, then a note on stock or made to order #}
+{% block product_price %}
+    {{ parent() }}
 
-        {% if setup.show_ratings and product.rating_value > 0 %}
-            <p class="pcl-product-each-stars">{{ product.rating_stars }}</p>
-        {% endif %}
-    </a>
-</div>
+    {% if product.is_enquiry_only %}
+        <p class="hb-card__note">Made to order - enquire</p>
+    {% elseif product.show_prices and not product.is_in_stock %}
+        <p class="hb-card__note">Out of stock</p>
+    {% elseif product.show_prices and not product.has_options %}
+        <p class="hb-card__note">In stock</p>
+    {% endif %}
+{% endblock %}
