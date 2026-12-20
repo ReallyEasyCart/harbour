@@ -21,15 +21,15 @@
     <h3>{{ product.name }}{% if product.customer_code|default('') != '' %} <small class="product-customer-code">(Your Code: {{ product.customer_code }})</small>{% endif %}</h3>
 {% endblock %}
 
-{# the base price line, then a note on stock or made to order #}
+{# the base price line, then a note on stock or made to order (upcoming ones have their launch date instead) #}
 {% block product_price %}
     {{ parent() }}
 
     {% if product.is_enquiry_only %}
         <p class="hb-card__note">Made to order - enquire</p>
-    {% elseif product.show_prices and not product.is_in_stock %}
+    {% elseif product.show_prices and not product.is_upcomming and not product.is_in_stock %}
         <p class="hb-card__note">Out of stock</p>
-    {% elseif product.show_prices and not product.has_options %}
+    {% elseif product.show_prices and not product.is_upcomming and not product.has_options %}
         <p class="hb-card__note">In stock</p>
     {% endif %}
 {% endblock %}

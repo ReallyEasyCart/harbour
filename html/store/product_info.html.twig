@@ -35,8 +35,12 @@
         </ul>
     </div>
     {% endif %}
+{% endblock %}
 
-    {# and a product that comes in a set points to it #}
+{# a product that comes in a set points to it after the buttons, as it is not part of what is being added #}
+{% block product_info_buttons %}
+    {{ parent() }}
+
     {% if product.bundles %}
     <div class="hb-set">
         <h2>Also in a set</h2>
